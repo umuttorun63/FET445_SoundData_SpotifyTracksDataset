@@ -170,14 +170,19 @@ def save_results(rows, filename):
 
 
 def save_best_params(model_name, params):
-    """Seçilen hiperparametreleri results/best_params.json içine ekler."""
+    """Seçilen hiperparametreleri results/best_params_<model>.json olarak kaydeder.
+
+    Her model ayrı dosyaya yazılır; böylece iki üyenin yüklediği dosyalar çakışmaz.
+    """
     RESULTS_DIR.mkdir(exist_ok=True)
-    f = RESULTS_DIR / "best_params.json"
-    data = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-    data[model_name] = {k: (v.item() if hasattr(v, "item") else v) for k, v in params.items()}
-    f.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    clean = {k: (v.item() if hasattr(v, "item") else v) for k, v in params.items()}
+    (RESULTS_DIR / f"best_params_{model_name}.json").write_text(
+        json.dumps(clean, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def load_best_params():
-    f = RESULTS_DIR / "best_params.json"
-    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+    """results/best_params_*.json dosyalarını {model: parametreler} olarak birleştirir."""
+    out = {}
+    for f in sorted(RESULTS_DIR.glob("best_params_*.json")):
+        out[f.stem.replace("best_params_", "")] = json.loads(f.read_text(encoding="utf-8"))
+    return out
