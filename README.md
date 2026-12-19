@@ -22,7 +22,7 @@ Her üye farklı model ailesi üzerinde çalışır ve kendi yazdığı notebook
 ## 📊 Veri Seti
 
 - **Kaynak:** M. Pandya, [Spotify Tracks Dataset](https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset), Kaggle, 2022 (Spotify Web API ile 114 tür için tür aramalarıyla toplanmış)
-- **Lisans:** Kaggle sayfasında belirtildiği gibi (CC0: Public Domain)
+- **Lisans:** ODbL v1.0 (Kaggle sayfasında belirtildiği gibi)
 - **Boyut:** 114.000 satır × 20 sütun (+ satır numarası). Ham veride bir satır bir **(parça, tür)** eşleşmesidir; `track_id` tekilleştirildiğinde **89.740** parça kalır.
 - **Hedef:** `popularity` (0–100 tam sayı); parçaların yaklaşık %10,5'i tam olarak 0'dır.
 - **Öznitelikler (15):** sayısal (10) `duration_ms`, `danceability`, `energy`, `loudness`, `speechiness`, `acousticness`, `instrumentalness`, `liveness`, `valence`, `tempo` · kategorik (3) `track_genre`, `key`, `time_signature` · ikili (2) `explicit`, `mode`
