@@ -1,21 +1,25 @@
-"""Tüm modellerin ortak tanımı (ön işleme + model tek pipeline).
+"""Tüm modellerin ortak tanımı: her model tek bir pipeline'dır.
 
-Her üye kendi modelini kendi adımında ayarlar ve seçtiği hiperparametreleri
-soundata.save_best_params ile kaydeder; karşılaştırma adımı (11) modelleri buradan,
-aynı ön işlemeyle yeniden kurar.
+    fe (ortak türetme) → select (üyenin seçicisi ya da hiçbiri) → pre (aileye göre ön işleme) → model
 
-| Model          | Sahibi | Adım | Ön işleme   |
-|----------------|--------|------|-------------|
-| dummy          | Onur   | 4    | pre_linear  |
-| ridge, lasso   | Umut   | 7    | pre_linear  |
-| decision_tree  | Onur   | 8    | pre_tree    |
-| random_forest  | Onur   | 8    | pre_tree    |
-| lightgbm       | Umut   | 9    | pre_boost   |
-| voting, stacking | Onur | 10   | üyelerinki  |
+Hocanın ölçütlerine göre her üye kendi yolunu izler: kukla → en az 2 temel → en az 2 topluluk modeli,
+ve kendi seçim tekniğiyle kendi öznitelik alt kümesi (tüm öznitelikler ortak referanstır).
+
+| Model          | Sahibi | Adım | Tür       | Ön işleme |
+|----------------|--------|------|-----------|-----------|
+| dummy          | ortak  | 4    | kukla     | doğrusal  |
+| ridge, lasso   | Umut   | 7    | temel     | doğrusal  |
+| lightgbm       | Umut   | 9    | topluluk  | boost     |
+| bagging        | Umut   | 9    | topluluk  | ağaç      |
+| decision_tree  | Onur   | 8    | temel     | ağaç      |
+| knn            | Onur   | 8    | temel     | k-NN      |
+| random_forest  | Onur   | 10   | topluluk  | ağaç      |
+| voting, stacking | Onur | 10   | topluluk  | üyelerinki |
 """
 from sklearn.dummy import DummyRegressor
-from sklearn.ensemble import RandomForestRegressor
+from sklearn.ensemble import BaggingRegressor, RandomForestRegressor
 from sklearn.linear_model import Lasso, Ridge
+from sklearn.neighbors import KNeighborsRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeRegressor
 
@@ -23,56 +27,71 @@ import preprocess as pp
 import soundata as sd
 
 MODEL_LABELS = {"dummy": "Temel model (ortalama)", "ridge": "Ridge Regresyon", "lasso": "Lasso Regresyon",
-                "decision_tree": "Karar Ağacı", "random_forest": "Random Forest", "lightgbm": "LightGBM",
-                "voting": "Oylama (VotingRegressor)", "stacking": "Yığma (StackingRegressor)"}
+                "decision_tree": "Karar Ağacı", "knn": "k-NN Regresyon", "random_forest": "Random Forest",
+                "bagging": "Bagging (ağaç torbalama)", "lightgbm": "LightGBM",
+                "voting": "Oylama (ağırlıklı ortalama)", "stacking": "Yığma (stacking)"}
+OWNER = {"dummy": "ortak", "ridge": "Umut", "lasso": "Umut", "lightgbm": "Umut", "bagging": "Umut",
+         "decision_tree": "Onur", "knn": "Onur", "random_forest": "Onur", "voting": "Onur", "stacking": "Onur"}
+KIND = {"dummy": "kukla", "ridge": "temel", "lasso": "temel", "decision_tree": "temel", "knn": "temel",
+        "lightgbm": "topluluk", "bagging": "topluluk", "random_forest": "topluluk", "voting": "topluluk",
+        "stacking": "topluluk"}
+# basitten karmaşığa (hafta 13: istatistiksel olarak berabere olanlardan en basitini seç)
+SIMPLICITY = [MODEL_LABELS[m] for m in ["dummy", "ridge", "lasso", "decision_tree", "knn", "bagging",
+                                         "random_forest", "lightgbm", "voting", "stacking"]]
+ALL_FEATURES = "tüm öznitelikler"
+SUBSET_LABEL = {"umut": "Umut alt kümesi (η² filtresi)", "onur": "Onur alt kümesi (RFE)"}
 
 
 def _estimator(name):
     if name == "dummy":
-        return pp.pre_linear(), DummyRegressor(strategy="mean")
+        return "linear", DummyRegressor(strategy="mean")
     if name == "ridge":
-        return pp.pre_linear(), Ridge()
+        return "linear", Ridge()
     if name == "lasso":
-        return pp.pre_linear(), Lasso(max_iter=5000)
+        return "linear", Lasso(max_iter=5000)
+    if name == "knn":
+        return "knn", KNeighborsRegressor(n_jobs=-1)
     if name == "decision_tree":
-        return pp.pre_tree(), DecisionTreeRegressor(random_state=sd.RANDOM_STATE)
+        return "tree", DecisionTreeRegressor(random_state=sd.RANDOM_STATE)
     if name == "random_forest":
-        return pp.pre_tree(), RandomForestRegressor(random_state=sd.RANDOM_STATE, n_jobs=-1)
+        return "tree", RandomForestRegressor(random_state=sd.RANDOM_STATE, n_jobs=-1)
+    if name == "bagging":
+        return "tree", BaggingRegressor(estimator=DecisionTreeRegressor(random_state=sd.RANDOM_STATE),
+                                        n_estimators=100, random_state=sd.RANDOM_STATE, n_jobs=-1)
     if name == "lightgbm":
         from lightgbm import LGBMRegressor
-        return pp.pre_boost(), LGBMRegressor(random_state=sd.RANDOM_STATE, verbose=-1, n_jobs=-1)
+        return "boost", LGBMRegressor(random_state=sd.RANDOM_STATE, verbose=-1, n_jobs=-1)
     raise ValueError(f"bilinmeyen model: {name}")
 
 
-def make_model(name, params=None, selector=None):
-    """Pipeline([("pre", ön işleme), ("select", seçici — isteğe bağlı), ("model", model)]).
+def make_selector(member, k=None):
+    """Üyenin seçicisi. k verilmezse adım 6 / 8'de kaydedilen değer (results/feature_selection_<üye>.json)."""
+    if k is None:
+        k = sd.load_json(f"feature_selection_{member}.json", {}).get("k", "all")
+    if member == "umut":
+        return pp.Eta2Selector(k=k)
+    if member == "onur":
+        return pp.RFESelector(k=k)
+    raise ValueError(member)
 
-    Hiperparametre adları "model__" önekiyle verilir, ör. {"model__alpha": 10}.
+
+def make_model(name, params=None, subset=None, k=None):
+    """Pipeline([fe, select, pre, model]). Hiperparametreler "model__" önekiyle verilir, ör. {"model__alpha": 10}.
+
+    subset: None (tüm öznitelikler) | "umut" | "onur".
     """
-    pre, est = _estimator(name)
-    steps = [("pre", pre)] + ([("select", selector)] if selector is not None else []) + [("model", est)]
-    model = Pipeline(steps)
+    family, est = _estimator(name)
+    sel = make_selector(subset, k) if subset else "passthrough"
+    model = Pipeline([("fe", pp.FeatureAdder()), ("select", sel), ("pre", pp.columns(family)), ("model", est)])
     if params:
         model.set_params(**params)
     return model
 
 
-def make_selector():
-    """Adım 6'nın kararı (results/feature_selection.json): seçici ya da None."""
-    fs = sd.load_json("feature_selection.json", {})
-    if not fs.get("use"):
-        return None, []
-    if fs["method"] == "mi":
-        from functools import partial
-        from sklearn.feature_selection import SelectKBest, mutual_info_regression
-        sel = SelectKBest(partial(mutual_info_regression, random_state=sd.RANDOM_STATE), k=fs["k"])
-    else:
-        from sklearn.feature_selection import SelectFromModel
-        sel = SelectFromModel(Lasso(alpha=fs["alpha"], max_iter=5000))
-    return sel, fs.get("models", [])
+def make_tuned(name, subset=None):
+    """Kaydedilmiş en iyi parametrelerle model (yoksa varsayılan), istenirse üyenin öznitelik alt kümesiyle."""
+    return make_model(name, sd.load_best_params().get(name), subset=subset)
 
 
-def make_tuned(name):
-    """Kaydedilmiş en iyi parametrelerle model (yoksa varsayılan) + adım 6'da seçildiyse öznitelik seçici."""
-    sel, apply_to = make_selector()
-    return make_model(name, sd.load_best_params().get(name), selector=sel if name in apply_to else None)
+def subset_label(subset):
+    return SUBSET_LABEL[subset] if subset else ALL_FEATURES
