@@ -61,7 +61,7 @@ Dosya adları yönergeye uygundur: `<AdSoyad>_<ÖğrenciNo>_SoundData_FET445_<ad
 | 8 | `OnurSengun_…_8` | Onur'un seçim yolu: **sarmalayıcı (RFE)**; temel modeller: karar ağacı, k-NN | 4, 5, 11 | `feature_selection_onur.json`, `cv_onur_base.csv` |
 | 9 | `UmutTorun_…_9` | Umut'un toplulukları: LightGBM (GridSearchCV + **Optuna**), Bagging; **Umut'un tablosu + test** | 11–12 | `cv_umut_ensemble.csv`, `test_umut.csv` |
 | 10 | `OnurSengun_…_10` | Onur'un toplulukları: Random Forest (GridSearchCV + **Optuna**), oylama, yığma; **Onur'un tablosu + test** | 11–12 | `cv_onur_ensemble.csv`, `test_onur.csv` |
-| 11 | `OnurSengun_…_11` | **Zorunlu ekip tablosu**, düzeltilmiş eşli t-testi, bootstrap aralığı, hata analizi, permütasyon önemi, literatür | 13 | `team_table.csv`, `paired_tests.csv`, `environment.json` |
+| 11 | `OnurSengun_…_11` | **Zorunlu ekip tablosu**, düzeltilmiş eşli t-testi, bootstrap aralığı, hata analizi (sürüm analizi dahil), permütasyon önemi, literatür | 13 | `team_table.csv`, `paired_tests.csv`, `environment.json` |
 
 Bağımlılıklar: 3 → (4, 5, 6, 7, 8) · 6 → 7 → 9 · 8 → 10 · (9, 10) → 11. Adım 1 ve 2 bağımsızdır. Bölme dosyaları yoksa herhangi bir notebook bunları aynı tohumla otomatik üretir.
 
@@ -92,9 +92,9 @@ Tüm modeller aynı 5 katlı katmanlı ve gruplu ÇD'de (eğitim kümesi, 71.792
 
 | Üye | Seçim yolu | Model | ÇD RMSE | Test MAE | Test RMSE | Test R² |
 |---|---|---|---|---|---|---|
-| ortak | — | Kukla (ortalama) | 20,58 ± 0,01 | 17,23 | 20,58 | 0,000 |
+| ortak | — | Kukla (ortalama) | 20,58 ± 0,01 | 17,23 | 20,57 | 0,000 |
 | Umut | tüm öznitelikler | Ridge | 16,92 ± 0,08 | 12,12 | 16,93 | 0,323 |
-| Umut | tüm öznitelikler | Lasso | 16,92 ± 0,08 | 12,10 | 16,94 | 0,323 |
+| Umut | tüm öznitelikler | Lasso | 16,92 ± 0,08 | 12,10 | 16,93 | 0,323 |
 | Umut | tüm öznitelikler | LightGBM | 16,56 ± 0,12 | 11,87 | 16,48 | 0,359 |
 | Umut | tüm öznitelikler | Bagging | 16,61 ± 0,10 | 11,64 | 16,53 | 0,354 |
 | Onur | RFE (5 öznitelik) | Karar ağacı | 17,00 ± 0,08 | 12,17 | 17,03 | 0,315 |
@@ -105,7 +105,8 @@ Tüm modeller aynı 5 katlı katmanlı ve gruplu ÇD'de (eğitim kümesi, 71.792
 
 - **En iyi:** yığma — test RMSE 16,41 (%95 GA 16,18–16,63), MAE 11,49 (11,31–11,66). Kuklaya göre MAE %33,3, RMSE %20,2 iyileşme: **başarı ölçütü karşılandı** (RMSE'de sınırda).
 - Yığma, en iyi tek model LightGBM'i aynı 5 katın 5'inde geçiyor (düzeltilmiş t-testi p = 0,002); ağaç toplulukları Ridge'den belirgin iyi (p < 0,001); RF ve Bagging, Ridge ve Lasso berabere.
-- **Kısmi sızıntı denetimi (adım 4):** rastgele bölme R²'yi 0,25 → 0,33, tüm veriden sanatçı ortalaması 0,32 → 0,81, albüm ortalaması 0,89'a çıkarıyor; dosyadaki satır sırası (tür içi Spearman ρ medyanı −0,45) R²'yi 0,33 → 0,38'e çıkarıyor. Hiçbiri modellerde kullanılmadı.
+- **Kısmi sızıntı denetimi (adım 4):** rastgele bölme R²'yi 0,25 → 0,33, tüm veriden sanatçı ortalaması 0,32 → 0,81, albüm ortalaması 0,88'e çıkarıyor; dosyadaki satır sırası (tür içi Spearman ρ medyanı −0,45) R²'yi 0,32 → 0,38'e çıkarıyor. Hiçbiri modellerde kullanılmadı.
+- **Hatanın kaynağı:** birden fazla sürümü olan şarkılar test parçalarının %15'i ama toplam karesel hatanın %39'u (R² 0,01); tek sürümlü şarkılarda R² 0,45.
 - **En belirleyici öznitelik:** tür (permütasyon önemi +5,6 RMSE); ses özniteliklerinin her biri ≤ +0,17.
 
 ## 📁 Depo yapısı
