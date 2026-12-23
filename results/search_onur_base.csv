@@ -1,0 +1,3 @@
+model,yöntem,deneme,cv_rmse,süre_dk,params
+Karar Ağacı,grid,35,17.272957433698192,0.1861038427666699,"{'model__max_depth': 4, 'model__min_samples_leaf': 5}"
+k-NN Regresyon,grid,8,17.615221102764522,0.17758922146667827,"{'model__n_neighbors': 50, 'model__weights': 'distance'}"

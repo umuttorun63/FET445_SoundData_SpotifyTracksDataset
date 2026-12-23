@@ -1,10 +1,10 @@
 {
-  "model__n_estimators": 800,
-  "model__learning_rate": 0.024552388843595785,
-  "model__num_leaves": 16,
-  "model__min_child_samples": 7,
-  "model__subsample": 0.8239773891683466,
-  "model__colsample_bytree": 0.7393252251132703,
-  "model__reg_lambda": 0.0022187909587675953,
+  "model__n_estimators": 400,
+  "model__learning_rate": 0.022431315537290518,
+  "model__num_leaves": 38,
+  "model__min_child_samples": 19,
+  "model__subsample": 0.8895631091708612,
+  "model__colsample_bytree": 0.5966860608850884,
+  "model__reg_lambda": 0.13155972392274898,
   "model__subsample_freq": 1
 }

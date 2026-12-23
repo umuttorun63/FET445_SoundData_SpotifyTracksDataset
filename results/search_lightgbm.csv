@@ -1,3 +1,4 @@
 model,yöntem,deneme,budanan,cv_rmse,süre_dk,params
-LightGBM,grid,24,,17.10290537952817,4.945128142216666,"{'model__learning_rate': 0.03, 'model__min_child_samples': 20, 'model__n_estimators': 300, 'model__num_leaves': 31}"
-LightGBM,optuna,40,21.0,17.053891297800703,5.422088722483333,"{'n_estimators': 800, 'learning_rate': 0.024552388843595785, 'num_leaves': 16, 'min_child_samples': 7, 'subsample': 0.8239773891683466, 'colsample_bytree': 0.7393252251132703, 'reg_lambda': 0.0022187909587675953}"
+LightGBM,grid,24,,16.971092696135226,1.9642621013333306,"{'model__learning_rate': 0.03, 'model__min_child_samples': 20, 'model__n_estimators': 300, 'model__num_leaves': 63}"
+LightGBM,optuna,40,25.0,16.945595424369657,1.7722351328499977,"{'n_estimators': 400, 'learning_rate': 0.022431315537290518, 'num_leaves': 38, 'min_child_samples': 19, 'subsample': 0.8895631091708612, 'colsample_bytree': 0.5966860608850884, 'reg_lambda': 0.13155972392274898}"
+Bagging,grid,12,,17.05993318566415,2.55126536081666,"{'model__estimator__min_samples_leaf': 20, 'model__max_features': 1.0, 'model__max_samples': 0.5}"

@@ -1,0 +1,25 @@
+{
+  "teknik": "filtre — η² (korelasyon oranı), en iyi k",
+  "k": 8,
+  "tüm eğitimde seçilenler": [
+    "track_genre",
+    "instrumentalness",
+    "acousticness",
+    "acoustic_minus_energy",
+    "energy",
+    "is_instrumental",
+    "duration_min",
+    "dance_x_energy"
+  ],
+  "η²": {
+    "track_genre": 0.32685,
+    "instrumentalness": 0.02559,
+    "acousticness": 0.02361,
+    "acoustic_minus_energy": 0.01888,
+    "energy": 0.0151,
+    "is_instrumental": 0.01436,
+    "duration_min": 0.01399,
+    "dance_x_energy": 0.01362
+  },
+  "seçim kuralı": "en iyi ÇD RMSE ile düzeltilmiş t-testine göre berabere olan en küçük k"
+}
