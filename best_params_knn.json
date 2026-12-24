@@ -1,0 +1,4 @@
+{
+  "model__n_neighbors": 50,
+  "model__weights": "distance"
+}

@@ -2,7 +2,13 @@
 
 Veri Madenciliği (FET445) dersi kapsamında hazırlanan bu projede, şarkıların ses özellikleri ve müzik türü kullanılarak Spotify'daki popülerlik skorunun (`popularity`, 0–100) **regresyon** yöntemleriyle tahmin edilmesi amaçlanmaktadır.
 
-📄 **Proje önerisi:** [`docs/SoundData_FET445_ProjectOutline.pdf`](docs/SoundData_FET445_ProjectOutline.pdf)
+| Teslim | Dosya |
+|---|---|
+| Proje raporu | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectReport.pdf`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectReport.pdf) |
+| Sunum (PowerPoint) | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.pptx`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.pptx) |
+| Sunum videosu (MP4) | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.mp4`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.mp4) |
+| Sunum videosu (YouTube) | video yüklenince eklenecek |
+| Proje önerisi | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectOutline.pdf`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectOutline.pdf) |
 
 ## 👥 Ekip — SoundData
 
@@ -32,8 +38,7 @@ Kukla model (eğitim ortalaması) ortaktır. Her üye kendi yazdığı notebook'
 - Ayrıntılı veri sözlüğü: **adım 1**.
 
 ### Veriyi edinme
-1. Kaggle sayfasından **Download** ile `dataset.csv` dosyasını indirin.
-2. `data/dataset.csv` olarak kaydedin. Veri dosyası ve `data/processed/` depoya yüklenmez (`.gitignore`); hangi parçanın eğitimde, hangisinin testte olduğu `results/split_track_ids.csv` dosyasında saklanır.
+Veri dosyası depoda hazırdır: [`data/dataset.csv`](data/dataset.csv) (20 MB). Dosya, Kaggle sayfasındaki `dataset.csv` ile aynıdır ve ODbL v1.0 koşullarıyla, kaynağı belirtilerek paylaşılmıştır; yeniden indirmek isterseniz yukarıdaki Kaggle sayfasından **Download** ile indirip aynı yere koyun. Eğitim ve test dosyaları (`data/processed/`) ilk çalıştırmada aynı tohumla otomatik üretilir; hangi parçanın hangi kümede olduğu `results/split_track_ids.csv` dosyasındadır.
 
 ## ⚙️ Kurulum ve çalıştırma
 
@@ -43,11 +48,11 @@ cd FET445_SoundData_SpotifyTracksDataset
 python -m pip install -r requirements.txt
 python -m jupyter lab          # ya da: python -m jupyter notebook
 ```
-Notebook'ları `notebooks/` klasöründen, **adım sırasıyla** açıp **Kernel → Restart & Run All** ile çalıştırın. Google Colab'da her notebook'un ilk hücresindeki Drive satırlarının başındaki `#` işaretini kaldırın.
+Notebook'ları `notebooks/` klasöründen, **adım sırasıyla** açıp **Kernel → Restart & Run All** ile çalıştırın. Google Colab'da çalıştırmak için depo klasörünü Drive'ınıza `MyDrive/FET445_SoundData_SpotifyTracksDataset` adıyla koyun; ilk hücre Drive'a kendisi bağlanır, kodda değişiklik gerekmez.
 
 ## 🧭 Proje adımları (notebook'lar)
 
-Dosya adları yönergeye uygundur: `<AdSoyad>_<ÖğrenciNo>_SoundData_FET445_<adım>.ipynb`.
+Dosya adları yönergedeki kurala göredir ve iki üyenin de öğrenci numarasını içerir: `<YazanAdSoyad>_<YazanınNo>_<DiğerÜyeninNo>_SoundData_FET445_<adım>.ipynb`.
 
 | Adım | Notebook | İçerik | Ders haftası | Çıktı |
 |---|---|---|---|---|
@@ -113,8 +118,8 @@ Tüm modeller aynı 5 katlı katmanlı ve gruplu ÇD'de (eğitim kümesi, 71.792
 
 ```
 FET445_SoundData_SpotifyTracksDataset/
-├── data/          # dataset.csv buraya konur (depoya yüklenmez)
-├── docs/          # proje önerisi, final raporu (PDF) ve sunum videosu (.mp4)
+├── data/          # dataset.csv (veri seti)
+├── docs/          # proje önerisi, final raporu (PDF), sunum (.pptx) ve sunum videosu (.mp4)
 ├── notebooks/     # 11 adımın notebook'ları
 ├── results/       # ÇD sonuçları, seçimler, en iyi parametreler, test sonuçları (CSV/JSON)
 ├── src/           # ortak Python kodu
