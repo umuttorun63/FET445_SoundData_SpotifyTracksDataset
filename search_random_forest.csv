@@ -1,3 +1,0 @@
-model,yöntem,deneme,budanan,cv_rmse,süre_dk,params
-Random Forest,grid,18,,16.9966984984238,5.82087306033333,"{'model__max_depth': 20, 'model__max_features': 0.33, 'model__min_samples_leaf': 5, 'model__n_estimators': 300}"
-Random Forest,optuna,25,10.0,16.99855644164652,7.028103192233342,"{'max_features': 0.4373525170443943, 'min_samples_leaf': 7, 'max_depth': 40}"
