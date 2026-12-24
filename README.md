@@ -4,11 +4,11 @@ Veri Madenciliği (FET445) dersi kapsamında hazırlanan bu projede, şarkılar�
 
 | Teslim | Dosya |
 |---|---|
-| Proje raporu | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectReport.pdf`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectReport.pdf) |
-| Sunum (PowerPoint) | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.pptx`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.pptx) |
-| Sunum videosu (MP4) | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.mp4`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_Presentation.mp4) |
+| Proje raporu | [`SoundData_FET445_ProjectReport.pdf`](docs/SoundData_FET445_ProjectReport.pdf) |
+| Sunum (PowerPoint) | [`docs/SoundData_FET445_Presentation.pptx`](docs/SoundData_FET445_Presentation.pptx) |
+| Sunum videosu (MP4) | [`docs/SoundData_FET445_Presentation.mp4`](docs/SoundData_FET445_Presentation.mp4) |
 | Sunum videosu (YouTube) | video yüklenince eklenecek |
-| Proje önerisi | [`docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectOutline.pdf`](docs/UmutTorun_23040101063_23040101044_SoundData_FET445_ProjectOutline.pdf) |
+| Proje önerisi | [`docs/SoundData_FET445_ProjectOutline.pdf`](docs/SoundData_FET445_ProjectOutline.pdf) |
 
 ## 👥 Ekip — SoundData
 
