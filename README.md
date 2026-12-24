@@ -4,7 +4,7 @@ Veri Madenciliği (FET445) dersi kapsamında hazırlanan bu projede, şarkılar�
 
 | Teslim | Dosya |
 |---|---|
-| Proje raporu | [`SoundData_FET445_ProjectReport.pdf`](docs/SoundData_FET445_ProjectReport.pdf) |
+| Proje raporu | [`docs/SoundData_FET445_ProjectReport.pdf`](docs/SoundData_FET445_ProjectReport.pdf) |
 | Sunum (PowerPoint) | [`docs/SoundData_FET445_Presentation.pptx`](docs/SoundData_FET445_Presentation.pptx) |
 | Sunum videosu (MP4) | [`docs/SoundData_FET445_Presentation.mp4`](docs/SoundData_FET445_Presentation.mp4) |
 | Sunum videosu (YouTube) | video yüklenince eklenecek |
