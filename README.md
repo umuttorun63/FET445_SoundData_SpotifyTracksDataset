@@ -4,11 +4,11 @@ Veri Madenciliği (FET445) dersi kapsamında hazırlanan bu projede, şarkılar�
 
 | Teslim | Dosya |
 |---|---|
-| Proje raporu | [`docs/SoundData_FET445_ProjectReport.pdf`](docs/SoundData_FET445_ProjectReport.pdf) |
-| Sunum (PowerPoint) | [`docs/SoundData_FET445_Presentation.pptx`](docs/SoundData_FET445_Presentation.pptx) |
-| Sunum videosu (MP4) | [`docs/SoundData_FET445_Presentation.mp4`](docs/SoundData_FET445_Presentation.mp4) |
+| Proje raporu | [`docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_ProjectReport.pdf`](docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_ProjectReport.pdf) |
+| Sunum (PowerPoint) | [`docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_Presentation.pptx`](docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_Presentation.pptx) |
+| Sunum videosu (MP4) | [`docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_Presentation.mp4`](docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_Presentation.mp4) |
 | Sunum videosu (YouTube) | [https://youtu.be/ecTPd-FGet4](https://youtu.be/ecTPd-FGet4) |
-| Proje önerisi | [`docs/SoundData_FET445_ProjectOutline.pdf`](docs/SoundData_FET445_ProjectOutline.pdf) |
+| Proje önerisi | [`docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_ProjectOutline.pdf`](docs/OnurSengun_UmutTorun_23040101044_23040101063_SoundData_FET445_ProjectOutline.pdf) |
 
 ## 👥 Ekip — SoundData
 
@@ -52,7 +52,7 @@ Notebook'ları `notebooks/` klasöründen, **adım sırasıyla** açıp **Kernel
 
 ## 🧭 Proje adımları (notebook'lar)
 
-Notebook adı, onu yazan üyenin adını ve öğrenci numarasını taşır: `<AdSoyad>_<ÖğrenciNo>_SoundData_FET445_<adım>.ipynb`. Ekibin ortak dosyaları `SoundData_FET445_…` adıyla `docs/` klasöründedir.
+Dosya adları proje yönergesindeki kurala uyar: her adda iki üyenin öğrenci numarası aynı sırayla yazılıdır. Notebook adı onu yazan üyenin adıyla başlar: `<AdSoyad>_23040101044_23040101063_SoundData_FET445_<adım>.ipynb`. Ortak dosyalar iki üyenin adıyla `docs/` klasöründedir.
 
 | Adım | Notebook | İçerik | Ders haftası | Çıktı |
 |---|---|---|---|---|
