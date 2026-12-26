@@ -7,7 +7,7 @@ Veri Madenciliği (FET445) dersi kapsamında hazırlanan bu projede, şarkılar�
 | Proje raporu | [`docs/SoundData_FET445_ProjectReport.pdf`](docs/SoundData_FET445_ProjectReport.pdf) |
 | Sunum (PowerPoint) | [`docs/SoundData_FET445_Presentation.pptx`](docs/SoundData_FET445_Presentation.pptx) |
 | Sunum videosu (MP4) | [`docs/SoundData_FET445_Presentation.mp4`](docs/SoundData_FET445_Presentation.mp4) |
-| Sunum videosu (YouTube) | video yüklenince eklenecek |
+| Sunum videosu (YouTube) | [https://youtu.be/ecTPd-FGet4](https://youtu.be/ecTPd-FGet4) |
 | Proje önerisi | [`docs/SoundData_FET445_ProjectOutline.pdf`](docs/SoundData_FET445_ProjectOutline.pdf) |
 
 ## 👥 Ekip — SoundData
@@ -52,7 +52,7 @@ Notebook'ları `notebooks/` klasöründen, **adım sırasıyla** açıp **Kernel
 
 ## 🧭 Proje adımları (notebook'lar)
 
-Dosya adları yönergedeki kurala göredir ve iki üyenin de öğrenci numarasını içerir: `<YazanAdSoyad>_<YazanınNo>_<DiğerÜyeninNo>_SoundData_FET445_<adım>.ipynb`.
+Notebook adı, onu yazan üyenin adını ve öğrenci numarasını taşır: `<AdSoyad>_<ÖğrenciNo>_SoundData_FET445_<adım>.ipynb`. Ekibin ortak dosyaları `SoundData_FET445_…` adıyla `docs/` klasöründedir.
 
 | Adım | Notebook | İçerik | Ders haftası | Çıktı |
 |---|---|---|---|---|
